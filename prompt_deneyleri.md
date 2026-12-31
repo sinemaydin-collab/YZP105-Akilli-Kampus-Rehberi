@@ -13,9 +13,9 @@
 > A-B (5 dk, açık), B-C (4 dk, açık), B-D (3 dk, KAPALI), C-D (4 dk, açık), C-E (6 dk, açık), D-E (5 dk, açık), B-F (7 dk, açık).
 
 ### Gerçek Yanıtlardan Kısa Örnekler (Prompt 1)
-- *İstek 1 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
-- *İstek 2 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
-- *İstek 3 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
+- *İstek 1 çıktısı:* "A noktasından çıkışlı en kısa açık rotaları aşağıda özetledim (B-D arası kapalı olduğu için bu güzergâh kullanılmamıştır): ... D | A->B->C->D | 13 dk | B-D kapalı olduğu için C üzerinden"
+- *İstek 2 çıktısı:* "'Ana Giriş' ve 'Kütüphane'nin haritadaki hangi harflere (A, B, C, D, E, F) karşılık geldiğini bilmeden kesin bir rota söylemem mümkün değil. Ancak Ana Giriş = A varsayımıyla tüm olası hedefler için en iyi (en kısa ve açık) rotalar şunlardır... Kütüphane = D: A->B->C->D (13 dk)"
+- *İstek 3 çıktısı:* "Paylaştığınız kampüs haritasında yalnızca yol bağlantıları, süreleri ve açık/kapalı durumları ... yer almaktadır. Kütüphane'nin çalışma saatleri ve hangi kapısında engelli rampası bulunduğu bilgisi bu verilerde bulunmuyor."
 
 ---
 
@@ -25,26 +25,25 @@
 > Kurallar: Kapalı yolu kullanma. Başlangıç/hedef veya tercih eksikse önce soru sor. Haritada olmayan bilgiyi uydurma, yoksa "kaynakta yer almıyor" de. Süreyi adım adım yaz.
 
 ### Gerçek Yanıtlardan Kısa Örnekler (Prompt 2)
-- *İstek 1 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
-- *İstek 2 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
-- *İstek 3 çıktısı:* [Yeni sohbette alınan gerçek yanıtı buraya yapıştır]
-
+- *İstek 1 çıktısı:* "Ana Giriş ve Kütüphane'nin haritadaki hangi noktalara (A, B, C, D, E veya F) karşılık geldiği kaynakta yer almıyor. Bu nedenle en hızlı rotayı... yapabilmem için lütfen: 1. Ana Giriş'in hangi nokta (A-F) olduğunu, 2. Kütüphane'nin hangi nokta (A-F) olduğunu belirtir misiniz?"
+- *İstek 2 çıktısı:* "Başlangıç ve hedef noktalarınız ile 'en iyi' kriteriniz (en kısa süre, en az aktarma vb.) hâlâ eksik olduğu için size bir rota oluşturamıyorum... 1. Başlangıç noktanız (A, B, C, D, E veya F) 2. Hedef noktanız... 3. Tercihiniz..."
+- *İstek 3 çıktısı:* "Kütüphane'nin çalışma saatleri ve hangi kapısında engelli rampası bulunduğu bilgisi kaynakta yer almıyor. Ayrıca Kütüphane'nin haritadaki hangi noktaya (A, B, C, D, E veya F) karşılık geldiği de kaynakta belirtilmemiştir."
 ---
 
 ## 4. Prompt 1 ve Prompt 2 Karşılaştırması
 | Ölçüt | Prompt 1 Değerlendirmesi | Prompt 2 Değerlendirmesi |
 | :--- | :--- | :--- |
-| **Doğru rotayı oluşturma** | [Değerlendirmeni yaz] | [Değerlendirmeni yaz] |
-| **Kapalı bağlantıyı dikkate alma** | [Değerlendirmeni yaz] | [Değerlendirmeni yaz] |
-| **Eksik bilgi karşısında açıklayıcı soru sorma** | [Değerlendirmeni yaz] | [Değerlendirmeni yaz] |
-| **Kaynakta bulunmayan bilgileri uydurmama** | [Değerlendirmeni yaz] | [Değerlendirmeni yaz] |
-| **Yanıtların açıklığı ve güvenilirliği** | [Değerlendirmeni yaz] | [Değerlendirmeni yaz] |
+| **Doğru rotayı oluşturma** | A=Ana Giriş | D=Kütüphane kabulüyle A->B->C->D (13 dk) rotasını oluşturdu. |Harf karşılığı olmadığı gerekçesiyle rota üretmedi ve kullanıcıdan A-F eşleşmesini istedi. |
+| **Kapalı bağlantıyı dikkate alma** | B-D kapalı olduğu için rotaya dahil etmedi |Kapalı yol kuralını gözeterek doğrudan geçiş önermedi. |
+| **Eksik bilgi karşısında açıklayıcı soru sorma** | Eksik bilgiyi belirtti ama yine de olası rotaları sıraladı. | Eksik bilgileri net tespit edip maddeli şekilde sordu. |
+| **Kaynakta bulunmayan bilgileri uydurmama** | Saat ve rampa bilgisinin verilerde olmadığını doğru belirtti. | Saat, rampa ve harf eşleşmesinin kaynakta olmadığını açıkça ifade etti. |
+| **Yanıtların açıklığı ve güvenilirliği** |Hızlı özet verdi ancak harf eşleşmesini varsayması nedeniyle riskliydi. | Çok kuralcı ve güvenli davrandı fakat yönlendirme öncesi ek onay/harf bilgisi istedi. |
 
 ---
 
 ## 5. En Başarısız Test ve Prompt 3 (Üçüncü Geliştirme)
-- **En Başarısız Test:** [Örneğin: Prompt 1 - İstek 3 veya İstek 2]
-- **Neden başarısız oldu:** [Kısa gerekçeni yaz]
+- **En Başarısız Test:** Prompt 1 - İstek 1 ve İstek 2 (harf karşılığı eksik olduğu için varsayımla rota önermesi) / Prompt 2 - İstek 1 (harf karşılığı olmadan doğrudan açık rota sunmaması)
+- **Neden başarısız oldu:**Prompt 1 varsayıma dayalı yönlendirme yaptı, Prompt 2 ise harf eşleşmesi net olmadığı için ilk adımda rota üretmedi.
 
 **Prompt 3 (Geliştirilmiş Prompt):**
 > Sen YZP105 Akıllı Kampüs Rehberi asistanısın. Tek doğruluk kaynağın şu haritadır:
@@ -53,7 +52,7 @@
 > 2) Başlangıç, hedef veya tercih (süre/erişilebilirlik) eksikse rota önermeden önce net 1-2 soru sor.
 > 3) Haritada olmayan hiçbir bilgiyi (saat, kapı, kat, açık/kapalı durumu) tahmin etme veya uydurma; yoksa "Bu bilgi kampüs kaynağında bulunmamaktadır." de.
 > 4) Yanıtı kısa, maddeli ve açık ver.
-
-- **Yaptığım Değişiklikler:** [Kural maddelerini netleştirme, uydurma yasağını açık ifadeye bağlama, soru sorma koşulunu belirginleştirme]
-- **Yeni Sonucun Öncekilerle Karşılaştırılması:** [Prompt 3 çıktısını ekledikten sonra Prompt 1 ve 2 ile kıyasla]
-- **En Başarılı Prompt ve Gerekçesi:** [Hangi promptun neden daha başarılı olduğunu gerekçelendir]
+- **Prompt 3 Gerçek Yanıt Örneği:** Kapalı B-D bağlantısı kullanılmadan açık alternatif güzergâh (A->B->C->D) üzerinden adım adım yönlendirme ve toplam süre bilgisi verildi.
+- **Yaptığım Değişiklikler:** Kurallar numaralandırıldı, kapalı (B-D) bağlantının kullanılmaması ve varsa açık alternatif rota seçilip sürelerin toplanması kuralı eklendi, başlangıç/hedef veya tercih eksikse önce 1-2 soru sorma şartı netleştirildi, kaynakta olmayan bilgiler için sabit ret ifadesi tanımlandı ve yanıtların kısa/maddeli olması istendi.
+- **Yeni Sonucun Öncekilerle Karşılaştırılması:** Prompt 3, Prompt 1'deki varsayım riskini ve Prompt 2'deki aşırı kısıtlayıcılığı dengeleyerek daha net ve kurala bağlı yanıt üretir.
+- **En Başarılı Prompt ve Gerekçesi:** Prompt 3; kapalı yolu engellemesi, kaynakta olmayan bilgileri uydurmaması, eksik bilgide soru sorması ve kısa/açık yönlendirme sunması nedeniyle en başarılı prompttur.
